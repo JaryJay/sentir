@@ -1,11 +1,11 @@
 {
   "extensionDescription": {
-    "description": "Sentir",
+    "description": "Extension Description",
     "message": "Cursor-like autocompletion for every web page."
   },
   "extensionName": {
-    "description": "Sentir",
-    "message": "AI Autocompletion Extension"
+    "description": "Extension Name",
+    "message": "Sentir"
   },
   "toggleTheme": {
     "message": "Toggle theme"

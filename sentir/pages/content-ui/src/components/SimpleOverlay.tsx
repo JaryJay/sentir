@@ -155,6 +155,7 @@ const SimpleOverlay: React.FC<SimpleOverlayProps> = ({
 			<div
 				id={`sentir-overlay-content-${id}`}
 				className="border-transparent whitespace-pre-wrap overflow-hidden"
+				/** Content editable so that the div acts like an input. May change in the future since it's still imperfect */
 				contentEditable
 				aria-disabled
 				style={inheritedStyle}>

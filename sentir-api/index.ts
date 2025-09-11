@@ -16,7 +16,7 @@ const server = Bun.serve({
     );
     const res = await useFileRouter<Response>(req);
     if (res && !res.ok) {
-      console.log(`${res.status} ${res.statusText}`);
+      console.log(`\x1b[37m\x1b[41m[ API ERROR ] ${res.status} ${res.statusText || "Error"}\x1b[0m  Body:`);
       console.log(await res.json());
     }
     return res ?? new Response("No Response is provided", { status: 500 });

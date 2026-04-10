@@ -125,10 +125,39 @@ const SimpleOverlay: React.FC<SimpleOverlayProps> = ({
 	/** Inherit certain CSS properties from the overlayable */
 	const inheritedStyle = useMemo<CSSProperties>(() => {
 		const style = window.getComputedStyle(overlayable)
+
+		let paddingTop = style.paddingTop
+		let paddingBottom = style.paddingBottom
+
+		// <input> elements vertically center their text regardless of padding,
+		// but a contentEditable div does not. Compute the equivalent centered
+		// padding so the overlay text aligns with the original input text.
+		if (overlayable instanceof HTMLInputElement) {
+			// The browser default line-height multiplier when line-height is "normal"
+			const NORMAL_LINE_HEIGHT_MULTIPLIER = 1.2
+
+			const totalHeight = overlayable.getBoundingClientRect().height
+			const borderTop = parseFloat(style.borderTopWidth)
+			const borderBottom = parseFloat(style.borderBottomWidth)
+			// innerHeight is the padding-box height; the browser centers text within this area
+			const innerHeight = totalHeight - borderTop - borderBottom
+
+			let lineHeightPx = parseFloat(style.lineHeight)
+			if (isNaN(lineHeightPx)) {
+				// getComputedStyle returns "normal" for the browser default; approximate as 1.2× font size
+				lineHeightPx = parseFloat(style.fontSize) * NORMAL_LINE_HEIGHT_MULTIPLIER
+			}
+
+			const centeredPadding = Math.max(0, (innerHeight - lineHeightPx) / 2)
+			paddingTop = `${centeredPadding}px`
+			paddingBottom = `${centeredPadding}px`
+		}
+
 		return {
 			borderWidth: style.borderWidth,
 			borderStyle: style.borderStyle,
 			borderRadius: style.borderRadius,
+			boxSizing: style.boxSizing as CSSProperties['boxSizing'],
 			color: style.color,
 			fontFamily: style.fontFamily,
 			fontSize: style.fontSize,
@@ -137,9 +166,10 @@ const SimpleOverlay: React.FC<SimpleOverlayProps> = ({
 			height: style.height,
 			letterSpacing: style.letterSpacing,
 			lineHeight: style.lineHeight,
-			padding: style.padding,
-			paddingInline: style.paddingInline,
-			paddingBlock: style.paddingBlock,
+			paddingTop,
+			paddingRight: style.paddingRight,
+			paddingBottom,
+			paddingLeft: style.paddingLeft,
 			transition: style.transition,
 			width: style.width,
 		}

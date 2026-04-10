@@ -4,6 +4,7 @@
   "type": "module",
   "private": true,
   "scripts": {
-    "dev": "powershell -File dev-wt.ps1"
+    "dev": "powershell -File dev-wt.ps1",
+    "dev:unix": "bash ./dev.sh"
   }
 }

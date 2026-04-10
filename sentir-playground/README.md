@@ -1,38 +1,53 @@
-# sv
+# sentir-playground
 
-Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
+A SvelteKit application used as a UI playground and component testing environment for Sentir. It hosts Storybook stories for UI components and Playwright end-to-end tests.
 
-## Creating a project
+## Development
 
-If you're seeing this, you've probably already done this step. Congrats!
+Start the dev server (runs on `http://localhost:5173`):
 
-```bash
-# create a new project in the current directory
-npx sv create
-
-# create a new project in my-app
-npx sv create my-app
+```sh
+bun run dev
 ```
 
-## Developing
+## Storybook
 
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
+Browse and develop UI components in isolation:
 
-```bash
-npm run dev
+```sh
+bun run storybook
+```
 
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
+Storybook runs on `http://localhost:6006`.
+
+## Testing
+
+Run all tests (Playwright e2e + Vitest unit):
+
+```sh
+bun run test
+```
+
+Run only unit tests:
+
+```sh
+bun run test:unit
+```
+
+Run only end-to-end tests:
+
+```sh
+bun run test:e2e
 ```
 
 ## Building
 
-To create a production version of your app:
-
-```bash
-npm run build
+```sh
+bun run build
 ```
 
-You can preview the production build with `npm run preview`.
+Preview the production build:
 
-> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
+```sh
+bun run preview
+```
